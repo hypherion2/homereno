@@ -124,6 +124,8 @@ function makeTex() {
     noiseDots(g, n, rnd(5), 0.2, 5000, 70, 200);
   });
   T.oakwide = { map: mkTex(wideC, 1 / 200), bump: mkTex(wideB, 1 / 200), rough: 0.62 };
+  // planks run north-south: along the kitchen and family room, toward the patio door and the living-room windows
+  T.oakwide.map.rotation = T.oakwide.bump.rotation = Math.PI / 2;
   // subway tile: 512px = 60 cm, 7.5x30 cm bricks, running bond
   const subC = mkCanvas(512, (g, n) => {
     const R = rnd(5);
