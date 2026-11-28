@@ -88,6 +88,42 @@ function makeTex() {
     g.fillRect(0, 0, n, n);
   });
   T.oak = { map: mkTex(oakC, 1 / 112), bump: T.wood.bump, rough: 0.45 };
+  // wide-plank natural white oak (concept 23): 1024px = 200 cm, 10 planks of 20 cm, 150-210 cm long, matte
+  const wideC = mkCanvas(1024, (g, n) => {
+    const R = rnd(11),
+      ph = n / 10;
+    for (let r = 0; r < 10; r++) {
+      const y = r * ph;
+      let x = -R() * n * 0.8;
+      while (x < n) {
+        const len = n * (0.75 + R() * 0.3),
+          b = R() * 18 - 9;
+        g.fillStyle = "rgb(" + ((206 + b) | 0) + "," + ((184 + b) | 0) + "," + ((150 + b * 0.8) | 0) + ")";
+        g.fillRect(x, y, len, ph);
+        for (let k = 0; k < 44; k++) {
+          g.strokeStyle = "rgba(120,92,60," + (0.03 + R() * 0.06) + ")";
+          g.lineWidth = 1 + R();
+          const yy = y + R() * ph;
+          g.beginPath();
+          g.moveTo(x, yy);
+          g.bezierCurveTo(x + len * 0.3, yy + R() * 5 - 2.5, x + len * 0.6, yy + R() * 5 - 2.5, x + len, yy + R() * 3 - 1.5);
+          g.stroke();
+        }
+        g.fillStyle = "rgba(70,50,30,.35)";
+        g.fillRect(x, y, len, 1.4);
+        g.fillRect(x + len - 1, y, 1.4, ph);
+        x += len;
+      }
+    }
+  });
+  const wideB = mkCanvas(1024, (g, n) => {
+    g.fillStyle = "#bbb";
+    g.fillRect(0, 0, n, n);
+    g.fillStyle = "#444";
+    for (let r = 0; r < 10; r++) g.fillRect(0, r * (n / 10), n, 2);
+    noiseDots(g, n, rnd(5), 0.2, 5000, 70, 200);
+  });
+  T.oakwide = { map: mkTex(wideC, 1 / 200), bump: mkTex(wideB, 1 / 200), rough: 0.62 };
   // subway tile: 512px = 60 cm, 7.5x30 cm bricks, running bond
   const subC = mkCanvas(512, (g, n) => {
     const R = rnd(5);
@@ -289,6 +325,7 @@ function floorKind(n, cz) {
   n = (n || "").toLowerCase();
   if (/garage/.test(n)) return "conc";
   if (/bath|ensuite|mud|foyer|laundry/.test(n)) return "tile";
+  if (/\[wideoak\]/.test(n)) return "oakwide";
   if (/\[oak\]/.test(n)) return "oak";
   return "wood";
 }

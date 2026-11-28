@@ -162,7 +162,7 @@ function dwPlan(D, O, V, L) {
   const blockers = lay.filter((o) => o[4] * o[5] > 1500).map((o) => dwRect(o[2], o[3], o[4] + 30, o[5] + 30, o[8]));
   const free = (x, y) => !blockers.some((B) => dwPip(x, y, B)) && !boxes.some((b) => dwPip(x, y, dwQuad(b)));
   D.rooms.filter((r) => r[0] == L && r[5] && r[4] > ymin - 5).forEach((r) => {
-    const nm = r[5].replace("[oak]", "").trim(); if (!nm) return;
+    const nm = r[5].replace(/\s*\[[a-z]+\]/, "").trim(); if (!nm) return;
     let lab = NM[nm] || nm.toUpperCase(), [x, y] = [r[3], r[4]];
     if (nm == "Bedroom" && /Teen room/.test(D.lay.map((o) => o[10]).join("|")) && D.lay.some((o) => /^Teen room/.test(o[10] || "") && dwPip(o[2], o[3], r[1]))) lab = "BEDROOM (TEEN)";
     if (!free(x, y)) {

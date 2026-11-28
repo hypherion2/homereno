@@ -31,6 +31,17 @@ function applyVariants(D) {
       D[k] = v;
     }
   });
+  // an option can recolour layout items: [{from, to, maxH?, maxE?}], first matching rule wins (copies, so the base stays)
+  const rc = [];
+  D.variants.forEach((vr) => (vr.options[vr.choose || 0].recolor || []).forEach((r) => rc.push(r)));
+  if (rc.length)
+    D.lay = D.lay.map((x) => {
+      const r = rc.find((r) => x[9] === r.from && (r.maxH === undefined || x[6] <= r.maxH) && (r.maxE === undefined || x[7] <= r.maxE));
+      if (!r) return x;
+      const y = x.slice();
+      y[9] = r.to;
+      return y;
+    });
   D.winder = D.winderSpec || null;
   if (D.winderTop) makeWinderTop(D);
 }
