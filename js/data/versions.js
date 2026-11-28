@@ -1135,7 +1135,7 @@ const VERS = [
     "title": "Open plan, pantry wall, oven tower",
     "sub": "Concept 15 with 20 and 21 ideas",
     "chip": "22 · Open + pantry wall",
-    "kind": "Concept 22 · Latest",
+    "kind": "Concept 22",
     "headline": "Concept 15 refined: the open kitchen and two living-room seating areas kept, with a seamless full-height pantry wall, an oven tower beside the fridge, a built-in drinks bar and a simpler fireplace.",
     "desc": "Same plan as concept 15: the kitchen-lounge wall is opened up except a short chase with a slim gas fireplace facing the lounge, the stair stays as built (the top-winder idea is left as an option), and the lounge keeps two seating areas: the sofa facing the TV nook, and two fireside chairs facing each other at the fireplace. Kitchen: warm off-white cabinetry throughout with white-oak accents (island and bar). On the wall run, from the dining end: an open space beside the dining-room fireplace, a full-height oven tower (30 in wall oven, built-in microwave above), the coffee counter beside it as landing space, an induction cooktop over pot drawers under the hood, prep drawers, dishwasher and sink. Fridge and pantry: the stair-side wall holds the counter-depth fridge at the hallway end and a 52 cm full-height pull-out pantry beside it, flush with the fridge; the pantry wraps the corner onto the kitchen face of the fireplace chase with two more full-height pull-outs (about 58 cm each), all with slim black bar pulls and lit by two pot lights. The island is 2.6 m with four stools at 57 cm spacing; 116 cm work aisle, about 1.2 m between the fridge and the end of the island (its landing space). Other fridge placements are under Options. Fireplace: no separate stone panel; the chase is plain plaster with the fireplace set flush, a slim dark hearth and one piece of art, and a single oak shelf on its kitchen face. Drinks bar: built in on the east wall between the patio-door corner and the dining-room fireplace (as in concept 20), framed in off-white to the ceiling, with a white-oak base and back panel, glass-door wine/beverage fridge, quartz top, bottle shelf and an LED-lit glass cabinet to the ceiling. The patio door is widened to a 10 ft slider as in concept 20; the dining table moves 15 cm south for room to pass it.",
     "tags": [
@@ -1208,6 +1208,107 @@ const VERS = [
         [
           "Engineered oak through the kitchen, dining and lounge (owner DIY).",
           "Drywall patching, prime and paint (warm off-white) (owner DIY)."
+        ]
+      ],
+      [
+        "Permits and engineering",
+        [
+          "Building permit (wall removal, window infill, patio opening).",
+          "Gas permit by a licensed gas fitter.",
+          "Electrical permit.",
+          "Engineer to confirm the kitchen-lounge wall and the patio header."
+        ]
+      ]
+    ],
+    "confirm": [
+      "Whether the kitchen-lounge wall is bearing (the cost assumes it is not; a beam adds the optional line).",
+      "Pull-out pantry hardware for 36 cm deep units (full-extension, heavy-duty).",
+      "Wall oven and microwave cut-out sizes fit a 76 cm tower.",
+      "Bar clearance to the dining-room fireplace (about 20 cm) and fireplace clearances to combustible cabinetry.",
+      "Dining table end to island and chairs to the bar with the real table."
+    ]
+  },
+  {
+    "key": "v27",
+    "title": "Concept 22 with long-lasting finishes",
+    "sub": "Same plan as 22, finishes chosen to age well",
+    "chip": "23 · Timeless finishes",
+    "kind": "Concept 23 · Latest",
+    "headline": "Concept 22's plan with finishes picked to still look current in 10–15 years: one oak floor everywhere, quiet quartz, brushed-steel pulls, plain trim and a smooth ceiling.",
+    "desc": "Same layout, kitchen, pantry wall, fireplace and drinks bar as concept 22; only the finishes change, following one rule: spend on what is expensive to change and keep it plain, and put the fashion in what is cheap to swap (pulls, pendants, paint, stools, rugs, art). Floors: one wide-plank (7–9 in) white-oak engineered floor in a natural matte finish through the whole upper floor, bedrooms and hall included, with no colour changes between rooms (bathrooms keep tile). Kitchen: flat-slab cabinets in warm white with the white-oak island and bar; soft-veined honed quartz counters, with the same quartz running full height as the backsplash instead of subway tile; brushed stainless bar pulls on standard 128/160 mm spacing so they can be swapped in an hour. Walls: one warm white throughout (e.g. Benjamin Moore Chantilly Lace or White Dove), eggshell. Popcorn ceiling removed and skim-coated smooth. Trim and doors: flat 4–5 in baseboards, thin square casings, solid-core slab or one-panel doors with brushed hardware. Lighting: slim 2700–3000 K high-CRI pot lights, all on dimmers; LED under the upper cabinets and inside the pantry and bar; simple pendants. Left out on purpose (fast-dating trends): coloured cabinets, grey vinyl plank, heavy marble-look veining, all-brass or all-black hardware, open shelving walls, fluted/reeded panels, arches, shiplap, barn doors.",
+    "tags": [
+      "Concept 22 plan",
+      "One oak floor",
+      "Quartz backsplash",
+      "Brushed steel pulls",
+      "Smooth ceiling",
+      "Plain trim"
+    ],
+    "btn": "View the kitchen zones",
+    "proposed": true,
+    "blinds": true,
+    "scope": [
+      [
+        "Demolition",
+        [
+          "Remove the existing kitchen cabinets, counters and appliances.",
+          "Remove the corner gas fireplace and its angled chase; gas fitter shuts off and caps the line.",
+          "Remove the kitchen-lounge wall and doorway (about 3 m) and the short angled wall at the top of the stair; patch floor and ceiling."
+        ]
+      ],
+      [
+        "Structural and framing",
+        [
+          "Confirm whether the kitchen-lounge wall is bearing before removal; if it is, a flush beam with posts to bearing (engineer to size) is needed (see optional costs).",
+          "New short chase (about 1.9 m long, 50 cm deep) on the old wall line for the slim fireplace.",
+          "Fill in the kitchen window on the east wall; widen the dining patio opening to a 10 ft (305 cm) slider with a longer header (engineer to size).",
+          "Stair guard where the angled wall came out."
+        ]
+      ],
+      [
+        "Kitchen",
+        [
+          "Wall run on the east wall (north to south): open space beside the dining-room fireplace (finished end panel on the tower), oven tower 76 cm (30 in wall oven, built-in microwave above, drawer below), coffee station (landing beside the oven) with uppers, 76 cm induction cooktop over three pot drawers under the chimney hood, prep drawers, dishwasher, sink in the original spot, drawers to the corner.",
+          "Stair-side wall: counter-depth French-door fridge with cabinet above (finished end panel on the hallway side) and a 52 cm full-height pull-out pantry, 60 cm deep. Kitchen face of the fireplace chase: two full-height pull-outs (about 58 cm, 36 cm deep); blind corner closed. Brushed stainless bar pulls, two pot lights in front.",
+          "Island 260 x 100 cm (white oak), four stools at 57 cm spacing, pull-out trash, receptacles; 116 cm work aisle to the wall run, about 150 cm from the island edge to the pantry wall.",
+          "Drinks bar built in on the east wall between the patio-door corner and the dining-room fireplace (about 1 m): off-white frame and side panel to the ceiling, white-oak base and back panel, glass-door wine/beverage fridge, quartz top, bottle shelf, LED-lit glass cabinet to the ceiling.",
+          "Soft-veined honed quartz counters with a full-height quartz backsplash; warm off-white cabinetry throughout with white-oak accents (island, bar), brushed stainless pulls (128/160 mm spacing)."
+        ]
+      ],
+      [
+        "Plumbing",
+        [
+          "Sink stays on the existing drain and supply; dishwasher; fridge water line."
+        ]
+      ],
+      [
+        "Gas and fireplace",
+        [
+          "Slim direct-vent gas fireplace (about 38 cm deep) in the new chase facing the lounge, set flush in a plain plaster chase (no separate surround), slim dark hearth, oak shelf on the kitchen face; extend the existing gas line and vent."
+        ]
+      ],
+      [
+        "Electrical and lighting",
+        [
+          "40 A 240 V circuit for the cooktop, separate 240 V circuit for the wall oven, dedicated circuits for the microwave, dishwasher, fridge, beverage fridge and hood; island receptacles through the floor.",
+          "Layered lighting: pot lights (including two over the pantry wall), three island pendants, linear pendant over the dining table, under-cabinet LED, bar LED, stair step lights.",
+          "Teen room: desk-height receptacle with USB-C and a network drop; switched receptacle for the headboard LED."
+        ]
+      ],
+      [
+        "Millwork",
+        [
+          "Oak media wall around the TV in the nook.",
+          "Teen room: queen storage bed, 115 cm desk, low dresser."
+        ]
+      ],
+      [
+        "Flooring and finishes",
+        [
+          "Engineered oak through the kitchen, dining and lounge (owner DIY).",
+          "Drywall patching, prime and paint (warm off-white) (owner DIY).",
+          "Wide-plank engineered white oak, natural matte, continuous through the whole upper floor including bedrooms, closets and hall (bathrooms keep tile).",
+          "Remove the popcorn ceiling (asbestos test first) and skim-coat smooth; flat 4–5 in baseboards and square casings; solid-core slab doors with brushed hardware."
         ]
       ],
       [

@@ -374,6 +374,18 @@ function realify(mesh) {
       )
         kind = "stone";
       else if (
+        // quartz slab backsplash (2.5 cm thick, counter height up): same stone as the counters
+        Math.min(P.width, P.depth) > 2 &&
+        Math.min(P.width, P.depth) <= 3 &&
+        bot > 85 &&
+        bot < 95 &&
+        P.height >= 40 &&
+        P.height <= 100 &&
+        L > 0.55 &&
+        hue < 0.12
+      )
+        kind = "stone";
+      else if (
         Math.min(P.width, P.depth) <= 2 &&
         bot > 85 &&
         bot < 95 &&
