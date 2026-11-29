@@ -287,6 +287,33 @@ async function tourEncoder(w, h, fps) {
   return null;
 }
 
+// The button: designs with a ready-made tour on the site play it straight away (img/tours/<design>.mp4);
+// anything else (other designs, your own edits) is made on the spot.
+async function tourOpen(v) {
+  if (TOUR.on) return;
+  const slug = v && !v.custom ? verSlug(v) : null,
+    url = slug ? "img/tours/" + slug + ".mp4" : null;
+  let ok = false;
+  if (url && location.protocol.startsWith("http"))
+    try { ok = (await fetch(url, { method: "HEAD", cache: "no-cache" })).ok; } catch (e) {}
+  if (!ok) return tourRecord(v);
+  const ov = document.createElement("div");
+  ov.id = "tourov";
+  ov.innerHTML = '<div class="card"><b>Video tour</b><video src="' + url + '" controls playsinline autoplay muted preload="auto"></video>' +
+    '<div class="tourrow"><button id="toursh" class="pri">Share…</button><a class="btn" href="' + url + '" download="1615mch-' + slug + '-tour.mp4">Download</a>' +
+    '<button id="tournew" title="Make a fresh video of this design as it is now (takes a few minutes)">Make a new one</button><button id="tourx">Close</button></div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector("#tourx").onclick = () => ov.remove();
+  ov.querySelector("#tournew").onclick = () => { ov.remove(); tourRecord(v); };
+  ov.querySelector("#toursh").onclick = async () => {
+    try {
+      const b = await (await fetch(url)).blob(), f = new File([b], "1615mch-" + slug + "-tour.mp4", { type: "video/mp4" });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: "1615 MCH video tour" });
+      else await navigator.clipboard.writeText(new URL(url, location.href).href).then(() => (ov.querySelector("#toursh").textContent = "Link copied"));
+    } catch (e) {}
+  };
+}
+
 async function tourRecord(v) {
   if (TOUR.on) return;
   const W0 = 1280, H0 = 720, FPS = 24;
@@ -322,7 +349,9 @@ async function tourRecord(v) {
     if (TOUR.testDur) frames = Math.min(frames, Math.round(TOUR.testDur * FPS)); // a short test render
     rn.shadowMap.needsUpdate = true;
     let walking = false;
-    for (let i = 0; i < frames; i++) {
+    TOUR.frames = frames; // offline rendering of the stored tours: TOUR.from/to pick a range, TOUR.onFrame takes each frame
+    const i0 = TOUR.from || 0, i1 = TOUR.to ? Math.min(frames, TOUR.to) : frames;
+    for (let i = i0; i < i1; i++) {
       if (TOUR.cancel) throw new Error("cancelled");
       if (enc.err()) throw enc.err();
       const wi = TOUR.testStride ? Math.min(walk.length - 1, (i - NI) * TOUR.testStride) : i - NI;
@@ -342,6 +371,7 @@ async function tourRecord(v) {
       }
       cam.updateMatrixWorld();
       renderFrame(true);
+      if (TOUR.onFrame) { await TOUR.onFrame(i, rn.domElement); continue; }
       const f = new VideoFrame(rn.domElement, { timestamp: Math.round((i * 1e6) / FPS), duration: Math.round(1e6 / FPS) });
       enc.enc.encode(f, { keyFrame: i % (FPS * 2) == 0 });
       f.close();
@@ -352,6 +382,7 @@ async function tourRecord(v) {
         await new Promise((r) => setTimeout(r, 0)); // let the progress bar paint
       }
     }
+    if (TOUR.onFrame) { ov.remove(); return; }
     await enc.enc.flush();
     enc.muxer.finalize();
     const blob = new Blob([enc.target.buffer], { type: enc.type });

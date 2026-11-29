@@ -1115,3 +1115,6 @@ body.ruler #stage canvas { cursor: crosshair; }
 #tourov video{width:100%;border-radius:8px;background:#000}
 #tourov .tourrow{display:flex;gap:8px;flex-wrap:wrap}
 #tourov .tourrow .btn{text-decoration:none;display:inline-flex;align-items:center}
+#tourov .tourrow > *{flex:1 1 auto;width:auto;margin:0;justify-content:center;padding:9px 14px;border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit}
+#tourov .tourrow .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+#tourov .card > button{align-self:flex-end;padding:8px 14px;border-radius:10px;font:inherit;font-size:13px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;cursor:pointer}
