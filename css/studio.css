@@ -1106,3 +1106,12 @@ body.ruler #stage canvas { cursor: crosshair; }
 #utpop .utrow { display: flex; gap: 8px; align-items: center; }
 #utpop .edhint { opacity: .7; font-size: 11px; }
 @media (max-width: 820px) { #utpop { left: 10px; right: 10px; width: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
+
+/* video tour */
+#tourov{position:fixed;inset:0;z-index:80;background:rgba(20,28,24,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#tourov .card{position:static;display:flex;flex-direction:column;gap:10px;min-width:min(360px,100%);max-width:560px;padding:18px}
+#tourbar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}
+#tourbar i{display:block;height:100%;width:0;background:var(--acc)}
+#tourov video{width:100%;border-radius:8px;background:#000}
+#tourov .tourrow{display:flex;gap:8px;flex-wrap:wrap}
+#tourov .tourrow .btn{text-decoration:none;display:inline-flex;align-items:center}

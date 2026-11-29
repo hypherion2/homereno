@@ -43,9 +43,27 @@ THREE.DefaultLoadingManager.onLoad = () => invalidate(600, true);
   const f = window[n];
   if (typeof f == "function") window[n] = function () { const r = f.apply(this, arguments); invalidate(900, n != "fly"); return r; };
 });
+// Quality tiers: if moving frames stay slow on this device (under ~22 fps for 3 s of movement), step the
+// resolution down, and on a second step make the still-frame shading cheaper. Never steps back up in a visit.
+const QT = { sum: 0, n: 0, tier: 0 };
+function qtSample(ms) {
+  if (ms > 250 || QT.tier >= 2) return; // tab switches and stalls don't count
+  QT.sum += ms; QT.n++;
+  if (QT.sum < 3000) return;
+  const avg = QT.sum / QT.n;
+  QT.sum = QT.n = 0;
+  if (avg < 45) return;
+  QT.tier++;
+  rn.setPixelRatio(QT.tier == 1 ? Math.min(rn.getPixelRatio(), 1.25) : 1);
+  resize();
+  if (QT.tier == 2 && HQ.n8) { HQ.n8.setQualityMode("Low"); HQ.n8.configuration.halfRes = true; }
+  console.info("Quality lowered to tier " + QT.tier + " (" + Math.round(avg) + " ms a frame)");
+  invalidate(300, true);
+}
 let lastT = performance.now();
 (function loop() {
   requestAnimationFrame(loop);
+  if (typeof TOUR != "undefined" && TOUR.on) return; // the video tour draws its own frames
   const nowT = performance.now(),
     dt = Math.min(0.05, (nowT - lastT) / 1000);
   lastT = nowT;
@@ -70,6 +88,8 @@ let lastT = performance.now();
   if (active) { draw = 1; RQ.act = nowT; RQ.hq = false; }
   else if (!RQ.hq && nowT - (RQ.act || 0) > 250) draw = 2;
   else if (nowT - RQ.last > (RQ.hq ? 8000 : 1000)) draw = RQ.hq ? 2 : 1;
+  if (draw == 1 && RQ.prev1) qtSample(nowT - RQ.prev1);
+  RQ.prev1 = draw == 1 ? nowT : 0;
   if (draw) {
     renderFrame(draw == 2);
     if (draw == 2) RQ.hq = true;
