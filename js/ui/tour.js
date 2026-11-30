@@ -299,7 +299,7 @@ async function tourOpen(v) {
   if (!ok) return tourRecord(v);
   const ov = document.createElement("div");
   ov.id = "tourov";
-  ov.innerHTML = '<div class="card"><b>Video tour</b><video src="' + url + '" controls playsinline autoplay muted preload="auto"></video>' +
+  ov.innerHTML = '<div class="card"><b>Video tour</b><video src="' + url + '" x-webkit-airplay="allow" controls playsinline autoplay muted preload="auto"></video>' +
     '<div class="tourrow"><button id="toursh" class="pri">Share…</button><a class="btn" href="' + url + '" download="1615mch-' + slug + '-tour.mp4">Download</a>' +
     '<button id="tournew" title="Make a fresh video of this design as it is now (takes a few minutes)">Make a new one</button><button id="tourx">Close</button></div></div>';
   document.body.appendChild(ov);
@@ -416,7 +416,7 @@ function tourDeliver(blob, name, ov) {
   const canShare = file && navigator.canShare && navigator.canShare({ files: [file] });
   ov.querySelector(".card").innerHTML =
     "<b>Video tour ready</b><span>" + (blob.size / 1e6).toFixed(1) + " MB · " + name.split(".").pop().toUpperCase() + "</span>" +
-    '<video src="' + url + '" controls playsinline muted></video><div class="tourrow">' +
+    '<video src="' + url + '" x-webkit-airplay="allow" controls playsinline muted></video><div class="tourrow">' +
     (canShare ? '<button id="toursh" class="pri">Share…</button>' : "") +
     '<a id="tourdl" class="btn" href="' + url + '" download="' + name + '">Download</a><button id="tourx">Close</button></div>';
   if (canShare) ov.querySelector("#toursh").onclick = () => navigator.share({ files: [file], title: "1615 MCH video tour" }).catch(() => {});

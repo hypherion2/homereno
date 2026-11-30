@@ -65,7 +65,7 @@ function renderVStrip() {
   }
 }
 function setVersion(i, keep) {
-  if (S._pk && matchMedia("(max-width:820px)").matches) document.body.classList.add("pc");
+  if (S._pk && matchMedia("(max-width:820px), (max-height:500px)").matches) document.body.classList.add("pc");
   S._pk = 1;
   S.ver = i;
   const v = VERS[i];

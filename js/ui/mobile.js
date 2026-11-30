@@ -1,7 +1,7 @@
 // Phone layout (≤ 820 px wide): a bottom tab bar (Designs · 3D · Plan · Walk · Options),
 // the side panel turned into a closable bottom sheet, and a quick floor switch at the top.
 // On wider screens none of this is shown and the desktop panel / toolbar work as before.
-const PHONE = matchMedia("(max-width:820px)");
+const PHONE = matchMedia("(max-width:820px), (max-height:500px)");
 const body = document.body;
 
 function sheetOpen() {
@@ -42,7 +42,7 @@ function syncTabs() {
     b.classList.toggle("on", !!on);
   });
   document
-    .querySelectorAll("#lvquick button")
+    .querySelectorAll("#lvquick button[data-l]")
     .forEach((b) => b.classList.toggle("on", b.dataset.l == S.level));
 }
 
@@ -57,7 +57,7 @@ document.querySelectorAll("#tabbar button:not([data-tab=ruler])").forEach(
       goView(t);
     }),
 );
-document.querySelectorAll("#lvquick button").forEach((b) => (b.onclick = () => setLevel(b.dataset.l)));
+document.querySelectorAll("#lvquick button[data-l]").forEach((b) => (b.onclick = () => setLevel(b.dataset.l)));
 document.querySelectorAll("#mviews button").forEach(
   (b) =>
     (b.onclick = () => {

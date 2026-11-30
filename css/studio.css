@@ -541,7 +541,7 @@ body.full #chip {
 #modal li {
   margin: 4px 0;
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #brand {
     left: 10px;
     top: calc(10px + env(safe-area-inset-top, 0px));
@@ -655,7 +655,7 @@ body.full #chip {
 #ptog {
   display: none;
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #ptog {
     display: block;
   }
@@ -753,7 +753,7 @@ body.walk #cross {
   height: 2px;
   width: 14px;
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   body.walk #compass {
     display: none;
   }
@@ -782,7 +782,7 @@ body.walk #cross {
   font: 600 15px system-ui;
   cursor: pointer;
 }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #views,
   #br {
     display: none !important;
@@ -983,7 +983,7 @@ body.walk #vstrip { display: none; }
 #vstrip .vs-a { font-size: 18px; padding: 4px 10px; line-height: 1; opacity: 0.7; }
 #vstrip .vs-p button.on { background: var(--acc); color: #fff; }
 #vstrip .vs-p button.on span { font-weight: 600; margin-left: 4px; }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #vstrip {
     left: 8px;
     right: 8px;
@@ -1023,7 +1023,7 @@ details.notes p { margin: 4px 0 0; }
 #galov button { border: 0; background: rgba(255, 255, 255, 0.12); color: #fff; width: 44px; height: 44px; border-radius: 50%; font: 600 22px system-ui; cursor: pointer; flex: none; }
 #galov button:hover { background: rgba(255, 255, 255, 0.25); }
 #galov .gx { position: absolute; top: 14px; right: 14px; font-size: 16px; }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #galov { padding: 8px; }
   #galov .gp, #galov .gn { position: absolute; bottom: 18px; }
   #galov .gp { left: calc(50% - 54px); }
@@ -1055,7 +1055,7 @@ body.editing #panel, body.editing #views, body.editing #vstrip, body.editing #ta
 body.editing #compass, body.editing #lvquick, body.editing:not(.walk) #hud, body.editing #brand, body.editing #hp, body.editing #hn { display: none !important; }
 body.walk #edov { display: none !important; }
 body.editing.walk #hud { display: block !important; }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #edbar, #edprops { left: 6px; right: 6px; padding: 6px; gap: 5px; }
   #edbar .edt { display: none; }
   #edname { width: 120px; }
@@ -1069,7 +1069,7 @@ body.editing.walk #hud { display: block !important; }
 #edlib .edlg { font: 700 10.5px system-ui; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin: 10px 0 5px; }
 #edlib .edlr { display: flex; flex-wrap: wrap; gap: 5px; }
 #edlib button { border: 1px solid #d9d6cf; background: #fff; color: #1d2420; border-radius: 9px; padding: 7px 9px; font: 600 12px system-ui; cursor: pointer; }
-@media (max-width: 820px) { #edlib { right: 6px; top: calc(130px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 260px); } }
+@media (max-width: 820px), (max-height: 500px) { #edlib { right: 6px; top: calc(130px + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 260px); } }
 
 /* ruler */
 #ruov { position: fixed; inset: 0; pointer-events: none; z-index: 55; }
@@ -1088,7 +1088,7 @@ body.editing.walk #hud { display: block !important; }
 body.walk #ruov { display: none; }
 body.ruler #stage canvas { cursor: crosshair; }
 @media (pointer: coarse) { .rudesk { display: none; } }
-@media (max-width: 820px) {
+@media (max-width: 820px), (max-height: 500px) {
   #rubar { font-size: 11px; left: 10px; right: 10px; transform: none; }
   #rubar > span { flex: 1; }
   #rubar:not(.top) { top: auto !important; bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
@@ -1105,7 +1105,7 @@ body.ruler #stage canvas { cursor: crosshair; }
 #utpop input[type=number] { width: 64px; border: 1px solid #d9d6cf; border-radius: 8px; padding: 5px 7px; }
 #utpop .utrow { display: flex; gap: 8px; align-items: center; }
 #utpop .edhint { opacity: .7; font-size: 11px; }
-@media (max-width: 820px) { #utpop { left: 10px; right: 10px; width: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 820px), (max-height: 500px) { #utpop { left: 10px; right: 10px; width: auto; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
 
 /* video tour */
 #tourov{position:fixed;inset:0;z-index:80;background:rgba(20,28,24,.55);display:flex;align-items:center;justify-content:center;padding:16px}
@@ -1118,3 +1118,18 @@ body.ruler #stage canvas { cursor: crosshair; }
 #tourov .tourrow > *{flex:1 1 auto;width:auto;margin:0;justify-content:center;padding:9px 14px;border-radius:10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit}
 #tourov .tourrow .pri{background:var(--acc);color:#fff;border-color:var(--acc)}
 #tourov .card > button{align-self:flex-end;padding:8px 14px;border-radius:10px;font:inherit;font-size:13px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;cursor:pointer}
+/* TV view: nothing but the picture (for casting to a TV); tap for a small control bar */
+body.tv > *:not(#stage):not(#tvbar):not(#tvcap):not(#tourov):not(#modal):not(#toast) { display: none !important; }
+#tvbar, #tvcap { display: none; }
+body.tv #tvbar { display: flex; position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70;
+  align-items: center; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(22,30,26,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #fff; font: 600 13px system-ui; opacity: 0; pointer-events: none; transition: opacity .4s; max-width: calc(100vw - 24px); }
+body.tv #tvbar.on { opacity: 1; pointer-events: auto; }
+#tvbar button { background: transparent; color: #fff; border: 0; border-radius: 11px; padding: 10px 13px; font: inherit; cursor: pointer; white-space: nowrap; }
+#tvbar button:hover { background: rgba(255,255,255,.14); }
+#tvn { padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 34vw; }
+body.tv #tvcap { display: block; position: fixed; left: calc(24px + env(safe-area-inset-left, 0px)); top: calc(20px + env(safe-area-inset-top, 0px)); z-index: 69;
+  padding: 10px 16px; border-radius: 12px; background: rgba(22,30,26,.6); color: #fff; font: 700 clamp(14px, 2.4vw, 24px) system-ui; letter-spacing: .02em;
+  opacity: 0; transition: opacity .6s; pointer-events: none; }
+body.tv #tvcap.on { opacity: 1; }
+#lvquick #tvq { font-size: 15px; }

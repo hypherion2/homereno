@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>1615 MCH · Remodel studio</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <link rel="stylesheet" href="css/studio.css?v=50df5ab0" />
+    <link rel="stylesheet" href="css/studio.css?v=64ec1e30" />
   </head>
   <body>
     <div id="stage"></div>
@@ -206,7 +206,7 @@
       ><b>N</b>
     </div>
     <div id="br">
-      <button id="ptog">☰ Designs</button><button id="fullb">⛶ Full view</button
+      <button id="ptog">☰ Designs</button><button id="fullb" title="Only the 3D picture, for casting to a TV or full screen">📺 TV view</button
       ><span class="lbl" id="modelbl"></span><button id="shot" title="Screenshot">◎</button
       ><button id="help" title="Help">?</button>
     </div>
@@ -239,30 +239,33 @@
         }
       }
     </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js" />
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.core.min.js" />
     <script type="module">
     // Loads three.js (as an ES module) and then the studio's scripts, in order, as ordinary scripts.
     // The studio code uses a global THREE, so the module is copied onto window first.
-    import * as T from "three";
-    
+    // All files are downloaded at the same time (in parallel with three.js) and then run one after another.
+    const list = [...document.querySelectorAll('script[type="app"]')];
+    const texts = list.map((el) => {
+      const src = el.getAttribute("src");
+      if (!src) return Promise.resolve(el.textContent);
+      if (!location.protocol.startsWith("http")) return Promise.resolve(null);
+      return fetch(src).then((r) => (r.ok ? r.text() : null)).catch(() => null);
+    });
+    const T = await import("three");
     const THREE = (window.THREE = Object.assign({}, T));
     // keep colours exactly as written (hex values are used as-is, no sRGB conversion), like the original renderer
     THREE.ColorManagement.enabled = false;
-    
-    // run every <script type="app"> in document order: by src (separate files) or inline (single-file build)
-    const list = [...document.querySelectorAll('script[type="app"]')];
-    (function next(i) {
-      if (i >= list.length) return;
-      const s = document.createElement("script"), src = list[i].getAttribute("src");
-      if (src) {
-        s.src = src;
-        s.onload = s.onerror = () => next(i + 1);
+    for (let i = 0; i < list.length; i++) {
+      const src = list[i].getAttribute("src"), code = await texts[i], s = document.createElement("script");
+      if (code != null) {
+        s.textContent = code + (src ? "\n//# sourceURL=" + new URL(src, location.href).href : "");
         document.head.appendChild(s);
       } else {
-        s.textContent = list[i].textContent;
-        document.head.appendChild(s);
-        next(i + 1);
+        // fallback (opened from disk, or a fetch failed): load it the ordinary way
+        await new Promise((ok) => { s.src = src; s.onload = s.onerror = ok; document.head.appendChild(s); });
       }
-    })(0);
+    }
     </script>
     <script type="app" src="js/vendor/OrbitControls.js?v=fd4e6926"></script>
     <script type="app" src="js/data/versions.js?v=4d30d24a"></script>
@@ -291,10 +294,10 @@
     <script type="app" src="js/model/wall-art.js?v=f3414ad0"></script>
     <script type="app" src="js/model/furniture.js?v=4ccfafc5"></script>
     <script type="app" src="js/model/build-model.js?v=281d4d5f"></script>
-    <script type="app" src="js/ui/versions.js?v=b5be2ccb"></script>
+    <script type="app" src="js/ui/versions.js?v=3fec0247"></script>
     <script type="app" src="js/view/camera.js?v=5f61131e"></script>
     <script type="app" src="js/ui/saved-views.js?v=8696686b"></script>
-    <script type="app" src="js/ui/misc.js?v=1c65438e"></script>
+    <script type="app" src="js/ui/misc.js?v=5d78cabc"></script>
     <script type="app" src="js/walk/walk.js?v=42bd9445"></script>
     <script type="app" src="js/ask/ask-claude.js?v=0732ee89"></script>
     <script type="app" src="js/render/realistic.js?v=36639ded"></script>
@@ -304,10 +307,11 @@
     <script type="app" src="js/render/sun.js?v=00d27535"></script>
     <script type="app" src="js/ui/editor.js?v=bf5d7a66"></script>
     <script type="app" src="js/ui/drawings.js?v=44e20231"></script>
-    <script type="app" src="js/ui/ruler.js?v=76bfe190"></script>
+    <script type="app" src="js/ui/ruler.js?v=254d4cb0"></script>
     <script type="app" src="js/ui/textures.js?v=eac29396"></script>
-    <script type="app" src="js/ui/tour.js?v=1cd42664"></script>
-    <script type="app" src="js/ui/mobile.js?v=47c7ead8"></script>
+    <script type="app" src="js/ui/tour.js?v=3117043d"></script>
+    <script type="app" src="js/ui/tv.js?v=a3060d1f"></script>
+    <script type="app" src="js/ui/mobile.js?v=ef4c3e8d"></script>
     <script type="app" src="js/start.js?v=c11922a2"></script>
   </body>
 </html>

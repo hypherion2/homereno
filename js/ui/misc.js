@@ -4,7 +4,7 @@ $("ptog").onclick = () => {
   document.body.classList.toggle("pc");
   fitOffset && fitOffset();
 };
-if (matchMedia("(max-width:820px)").matches) document.body.classList.add("pc");
+if (matchMedia("(max-width:820px), (max-height:500px)").matches) document.body.classList.add("pc");
 $("fullb").onclick = () => {
   document.body.classList.toggle("full");
   fitOffset();
@@ -39,7 +39,7 @@ $("shot").onclick = () => {
   );
 };
 $("help").onclick = () => {
-  const phone = matchMedia("(max-width:820px)").matches;
+  const phone = matchMedia("(max-width:820px), (max-height:500px)").matches;
   showModal(
     "<h4>How to use</h4><ul>" +
       (phone
@@ -62,7 +62,7 @@ function fitOffset() {
     return;
   }
   const pw =
-    innerWidth > 820 && !document.body.classList.contains("full") ? ($("panel").offsetWidth + 40) / 2 : 0;
+    !matchMedia("(max-width:820px), (max-height:500px)").matches && !document.body.classList.contains("full") ? ($("panel").offsetWidth + 40) / 2 : 0;
   cam.setViewOffset(innerWidth, innerHeight, -pw, 0, innerWidth, innerHeight);
 }
 function resize() {

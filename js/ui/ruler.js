@@ -95,7 +95,7 @@ function ruSync() {
 }
 function ruBarPos() {
   const bar = $("rubar"), eb = $("edbar"), v = $("views");
-  bar.classList.toggle("top", document.body.classList.contains("editing") || !matchMedia("(max-width: 820px)").matches);
+  bar.classList.toggle("top", document.body.classList.contains("editing") || !matchMedia("(max-width:820px), (max-height:500px)").matches);
   if (!bar.classList.contains("top")) { bar.style.top = ""; return; } // phones: above the design strip (CSS)
   const ref = eb && eb.offsetParent && document.body.classList.contains("editing") ? eb : v && v.offsetParent ? v : null;
   bar.style.top = (ref ? ref.getBoundingClientRect().bottom + 8 : 70) + "px";
