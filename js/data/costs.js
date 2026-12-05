@@ -1320,5 +1320,146 @@ const COSTS = {
   ],
   "notes": "Concept 22 plus finish upgrades (whole-floor oak, quartz backsplash, smooth ceiling, trim and doors, dimmers). Same structural scope as concept 15: the kitchen-lounge wall comes out, assumed non-bearing. Concept 21 keeps every wall and avoids that risk.",
   "key": "v27"
+ },
+ "v28": {
+  "low": 158000.0,
+  "high": 308000.0,
+  "items": [
+   {
+    "item": "Kitchen: cabinets, quartz, white-oak island, oven tower cabinet, pantry walls (full-height pull-outs), full-height quartz backsplash",
+    "low": 48500,
+    "high": 83500,
+    "cat": "kitchen"
+   },
+   {
+    "item": "Appliances: induction cooktop, 30 in wall oven, built-in microwave, counter-depth fridge, dishwasher, chimney hood",
+    "low": 11000,
+    "high": 22000,
+    "cat": "pro"
+   },
+   {
+    "item": "Drinks bar built-in: off-white frame to the ceiling, white-oak base and back panel, wine/beverage fridge, quartz, lit glass cabinet",
+    "low": 4000,
+    "high": 7500,
+    "cat": "kitchen"
+   },
+   {
+    "item": "Remove the kitchen-lounge wall, old corner fireplace/chase and angled stair wall; build the short fireplace chase",
+    "low": 9000,
+    "high": 22000,
+    "cat": "walls"
+   },
+   {
+    "item": "Slim direct-vent gas fireplace in the new chase (unit, gas extension, vent, plaster finish, hearth)",
+    "low": 9000,
+    "high": 17000,
+    "cat": "pro"
+   },
+   {
+    "item": "Island floor electrical",
+    "low": 1500,
+    "high": 3000,
+    "cat": "elec"
+   },
+   {
+    "item": "Oak media wall around the TV in the nook",
+    "low": 4000,
+    "high": 10000,
+    "cat": "pro"
+   },
+   {
+    "item": "Stair: new guard, step lights, under-stair closet fit-out",
+    "low": 4000,
+    "high": 11500,
+    "cat": "pro"
+   },
+   {
+    "item": "Fill in the kitchen window",
+    "low": 1500,
+    "high": 3000,
+    "cat": "pro"
+   },
+   {
+    "item": "10 ft patio slider replacing the existing door, incl. longer header",
+    "low": 6000,
+    "high": 12000,
+    "cat": "pro"
+   },
+   {
+    "item": "Electrical: cooktop, oven, bar and pantry-light circuits",
+    "low": 1500,
+    "high": 3000,
+    "cat": "elec"
+   },
+   {
+    "item": "Engineered oak flooring, paint, pot lights and linear dining pendant",
+    "low": 17000,
+    "high": 29500,
+    "cat": "finish"
+   },
+   {
+    "item": "Teen room: electrical drop and sound insulation",
+    "low": 600,
+    "high": 1400,
+    "cat": "finish"
+   },
+   {
+    "item": "Permits and engineering",
+    "low": 2000,
+    "high": 4000,
+    "cat": "pro"
+   },
+   {
+    "item": "Extend the oak floor through the bedrooms, closets and hall (about 45 m²)",
+    "low": 5000,
+    "high": 8500,
+    "cat": "finish"
+   },
+   {
+    "item": "Popcorn ceiling removal (asbestos test) and smooth skim coat, upper floor",
+    "low": 3000,
+    "high": 7000,
+    "cat": "finish"
+   },
+   {
+    "item": "Flat baseboards and casings, solid-core slab doors with brushed hardware, upper floor",
+    "low": 4000,
+    "high": 9000,
+    "cat": "finish"
+   },
+   {
+    "item": "Dimmers on all lighting circuits",
+    "low": 600,
+    "high": 1500,
+    "cat": "elec"
+   },
+   {
+    "item": "Cooking wall on the living-room side: extend the wall, hood duct through the chase, rerun cooktop/oven circuits; move the drinks bar to the bedroom wall",
+    "low": 3000,
+    "high": 7000,
+    "cat": "walls"
+   },
+   {
+    "item": "Quartz table built onto the island end (extra slab, waterfall leg, support frame)",
+    "low": 2500,
+    "high": 5500,
+    "cat": "kitchen"
+   },
+   {
+    "item": "Contingency (15%)",
+    "low": 20700.0,
+    "high": 40200.0,
+    "cat": "cont"
+   }
+  ],
+  "optional": [
+   {
+    "item": "Flush beam and posts if the kitchen-lounge wall proves bearing (engineer, install, patch)",
+    "low": 12000,
+    "high": 25000
+   }
+  ],
+  "notes": "Concept 23 plus a quartz table built onto the island; lounge furniture not included. Concept 22 plus finish upgrades (whole-floor oak, quartz backsplash, smooth ceiling, trim and doors, dimmers). Same structural scope as concept 15: the kitchen-lounge wall comes out, assumed non-bearing. Concept 21 keeps every wall and avoids that risk.",
+  "key": "v28"
  }
 };

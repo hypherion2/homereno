@@ -89,13 +89,13 @@ function dwPlan(D, O, V, L) {
   });
   // fixtures and furniture
   const SKIP = new Set(["pot", "pendant", "pendantbar", "led", "art", "globe", "rug", "plant"]);
-  const FURN = new Set(["sofa", "arm", "chair", "stool", "ptable", "table", "bed", "tv"]);
+  const FURN = new Set(["sofa", "arm", "swivel", "arcsofa", "chair", "stool", "ptable", "table", "bed", "tv"]);
   const lay = D.lay.filter((o) => o[0] == L && !SKIP.has(o[1]) && o[3] > ymin - 20);
   lay.forEach((o) => {
     const [, k, x, y, w, d, h, el, a, , lb] = o;
     if (Math.min(w, d) < 4) return;
     if (h <= 4 && el >= 80 && !(w > 60 && d > 40) && !/^(Island cooktop|Sink|Cooking)/.test(lb || "")) return;
-    if (k == "round") { const [cx, cy] = tf(x, y); sh.add('<circle cx="' + dwF(cx) + '" cy="' + dwF(cy) + '" r="' + dwF((w / 2) * SC) + '" fill="none" stroke="#444" stroke-width="0.18"/>'); return; }
+    if (k == "round" || k == "swivel" || k == "arcsofa") { const [cx, cy] = tf(x, y); sh.add('<circle cx="' + dwF(cx) + '" cy="' + dwF(cy) + '" r="' + dwF((w / 2) * SC) + '" fill="none" stroke="#444" stroke-width="0.18"/>'); return; }
     const f = FURN.has(k);
     sh.add('<polygon points="' + P(dwRect(x, y, w, d, a)) + '" fill="none" stroke="' + (f ? "#888" : "#333") + '" stroke-width="' + (f ? 0.15 : 0.22) + '"' + (el >= 130 ? ' stroke-dasharray="0.9 0.6"' : "") + "/>");
   });
@@ -265,7 +265,7 @@ function dwPlan(D, O, V, L) {
 // (fronts, handles, uppers, hood) is drawn on it, looking at the wall.
 function dwElevs(D, L) {
   const lay = D.lay.filter((o) => o[0] == L), CEIL = DW.CEIL;
-  const SKIP = new Set(["pot", "led", "globe", "plant", "rug", "stool", "pendantbar", "art", "sofa", "arm", "chair", "ptable", "table", "bed", "round"]);
+  const SKIP = new Set(["pot", "led", "globe", "plant", "rug", "stool", "pendantbar", "art", "sofa", "arm", "swivel", "arcsofa", "chair", "ptable", "table", "bed", "round"]);
   const nrm = (a) => ((Math.round(((a || 0) * 2) / Math.PI) % 4) + 4) % 4; // 0 faces south, 1 west, 2 north, 3 east
   const anchors = lay.filter((o) => o[1] == "box" && o[7] < 5 && o[6] >= 60 && o[4] >= 30 && !/^Island/.test(o[10] || "") && o[10]);
   const runs = [];

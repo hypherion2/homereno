@@ -12,7 +12,7 @@ const ED = {
 const edClone = (o) => JSON.parse(JSON.stringify(o));
 const EDT = 14;
 const HIGHLIGHT = 0x2fbf71;
-const ED_LOOSE = new Set(["rug", "pot", "sofa", "arm", "chair", "stool", "ptable", "table", "plant", "bed"]);
+const ED_LOOSE = new Set(["rug", "pot", "sofa", "arm", "swivel", "arcsofa", "chair", "stool", "ptable", "table", "plant", "bed"]);
 const ED_SKIP = new Set(["pot", "pendant", "pendantbar", "led", "art", "globe"]); // not pickable from above
 
 // ---------- plan geometry (x east, y south, cm)

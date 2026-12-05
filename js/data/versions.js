@@ -1233,7 +1233,7 @@ const VERS = [
     "title": "Concept 22 with long-lasting finishes",
     "sub": "Same plan as 22, finishes chosen to age well",
     "chip": "23 · Timeless finishes",
-    "kind": "Concept 23 · Latest",
+    "kind": "Concept 23",
     "headline": "Concept 22's plan with finishes picked to still look current in 10–15 years: one oak floor everywhere, quiet quartz, brushed-steel pulls, plain trim and a smooth ceiling.",
     "desc": "Same layout, kitchen, pantry wall, fireplace and drinks bar as concept 22; only the finishes change, following one rule: spend on what is expensive to change and keep it plain, and put the fashion in what is cheap to swap (pulls, pendants, paint, stools, rugs, art). Floors: one wide-plank (7–9 in) white-oak engineered floor in a natural matte finish through the whole upper floor, bedrooms and hall included, with no colour changes between rooms (bathrooms keep tile). Kitchen: flat-slab cabinets in warm white with the white-oak island and bar; soft-veined honed quartz counters, with the same quartz running full height as the backsplash instead of subway tile; brushed stainless bar pulls on standard 128/160 mm spacing so they can be swapped in an hour. Walls: one warm white throughout (e.g. Benjamin Moore Chantilly Lace or White Dove), eggshell. Popcorn ceiling removed and skim-coated smooth. Trim and doors: flat 4–5 in baseboards, thin square casings, solid-core slab or one-panel doors with brushed hardware. Lighting: slim 2700–3000 K high-CRI pot lights, all on dimmers; LED under the upper cabinets and inside the pantry and bar; simple pendants. Left out on purpose (fast-dating trends): coloured cabinets, grey vinyl plank, heavy marble-look veining, all-brass or all-black hardware, open shelving walls, fluted/reeded panels, arches, shiplap, barn doors.",
     "tags": [
@@ -1318,6 +1318,121 @@ const VERS = [
           "Gas permit by a licensed gas fitter.",
           "Electrical permit.",
           "Engineer to confirm the kitchen-lounge wall and the patio header."
+        ]
+      ]
+    ],
+    "confirm": [
+      "Whether the kitchen-lounge wall is bearing (the cost assumes it is not; a beam adds the optional line).",
+      "Pull-out pantry hardware for 36 cm deep units (full-extension, heavy-duty).",
+      "Wall oven and microwave cut-out sizes fit a 76 cm tower.",
+      "Bar clearance to the dining-room fireplace (about 20 cm) and fireplace clearances to combustible cabinetry.",
+      "Dining table end to island and chairs to the bar with the real table."
+    ]
+  },
+  {
+    "key": "v28",
+    "title": "Island table and a fireside lounge",
+    "sub": "Concept 23 with the dining table built onto the island and seating by the fireplace",
+    "chip": "24 · Island table + lounge",
+    "kind": "Concept 24 · Latest",
+    "headline": "The dining table becomes part of the island, and the space by the patio door and the dining-room fireplace turns into a small fireside lounge.",
+    "desc": "Same plan and finishes as concept 23. The island turns east-west, parallel to the new cooking wall (150 x 100 cm, about 1.05 m from the cooktop), and the separate dining table goes; instead a quartz-topped table at normal table height (75 cm) runs from the middle of the north side of the island toward the patio door, about 15 cm below the island counter, in the same quartz as the island with a quartz waterfall leg, so the island and table read as one piece. It seats 6 on chairs (3 a side). The freed corner between the dining-room fireplace and the patio door becomes a fireside lounge: a round, curved sofa open to the fire around a round coffee table (or two swivel chairs, see Options). The path from the kitchen to the patio door runs along the west wall, clear of the lounge. Kitchen changes: the wall to the living room is extended so only a 92 cm doorway is left beside the sink run, and that wall becomes a kitchen wall: a corner pantry (in the corner next to the oven tower), a 50 cm work counter, the cooktop with its hood, a 30 cm counter and a tall cabinet by the doorway; the oven tower (30 in wall oven + microwave) goes on the pantry wall where the old fridge spot was; the fridge moves next to the dishwasher on the window wall, with a 1.8 m pantry beside it (same open gap each side of the dining-room fireplace); the old fridge spot in the pantry wall becomes another full-height pantry; and the drinks bar moves to the long wall shared with the bedroom, now 2 m long. Your existing black pedestal table (90 x 35 in) is too long to attach here; the island table is a new piece, cut from the same quartz slabs as the counters.",
+    "tags": [
+      "Concept 23 finishes",
+      "Quartz table on the island",
+      "Round fireside sofa"
+    ],
+    "btn": "View the kitchen zones",
+    "proposed": true,
+    "blinds": true,
+    "scope": [
+      [
+        "Demolition",
+        [
+          "Remove the existing kitchen cabinets, counters and appliances.",
+          "Remove the corner gas fireplace and its angled chase; gas fitter shuts off and caps the line.",
+          "Remove the kitchen-lounge wall and doorway (about 3 m) and the short angled wall at the top of the stair; patch floor and ceiling."
+        ]
+      ],
+      [
+        "Structural and framing",
+        [
+          "Confirm whether the kitchen-lounge wall is bearing before removal; if it is, a flush beam with posts to bearing (engineer to size) is needed (see optional costs).",
+          "New short chase (about 1.9 m long, 50 cm deep) on the old wall line for the slim fireplace.",
+          "Fill in the kitchen window on the east wall; widen the dining patio opening to a 10 ft (305 cm) slider with a longer header (engineer to size).",
+          "Stair guard where the angled wall came out."
+        ]
+      ],
+      [
+        "Kitchen",
+        [
+          "Wall run on the east wall (north to south): open space beside the dining-room fireplace (finished end panel on the tower), oven tower 76 cm (30 in wall oven, built-in microwave above, drawer below), coffee station (landing beside the oven) with uppers, 76 cm induction cooktop over three pot drawers under the chimney hood, prep drawers, dishwasher, sink in the original spot, drawers to the corner.",
+          "Stair-side wall: counter-depth French-door fridge with cabinet above (finished end panel on the hallway side) and a 52 cm full-height pull-out pantry, 60 cm deep. Kitchen face of the fireplace chase: two full-height pull-outs (about 58 cm, 36 cm deep); blind corner closed. Brushed stainless bar pulls, two pot lights in front.",
+          "Island 260 x 100 cm (white oak), four stools at 57 cm spacing, pull-out trash, receptacles; 116 cm work aisle to the wall run, about 150 cm from the island edge to the pantry wall.",
+          "Drinks bar built in on the east wall between the patio-door corner and the dining-room fireplace (about 1 m): off-white frame and side panel to the ceiling, white-oak base and back panel, glass-door wine/beverage fridge, quartz top, bottle shelf, LED-lit glass cabinet to the ceiling.",
+          "Soft-veined honed quartz counters with a full-height quartz backsplash; warm off-white cabinetry throughout with white-oak accents (island, bar), brushed stainless pulls (128/160 mm spacing)."
+        ]
+      ],
+      [
+        "Plumbing",
+        [
+          "Sink stays on the existing drain and supply; dishwasher; fridge water line."
+        ]
+      ],
+      [
+        "Gas and fireplace",
+        [
+          "Slim direct-vent gas fireplace (about 38 cm deep) in the new chase facing the lounge, set flush in a plain plaster chase (no separate surround), slim dark hearth, oak shelf on the kitchen face; extend the existing gas line and vent."
+        ]
+      ],
+      [
+        "Electrical and lighting",
+        [
+          "40 A 240 V circuit for the cooktop, separate 240 V circuit for the wall oven, dedicated circuits for the microwave, dishwasher, fridge, beverage fridge and hood; island receptacles through the floor.",
+          "Layered lighting: pot lights (including two over the pantry wall), three island pendants, linear pendant over the dining table, under-cabinet LED, bar LED, stair step lights.",
+          "Teen room: desk-height receptacle with USB-C and a network drop; switched receptacle for the headboard LED."
+        ]
+      ],
+      [
+        "Millwork",
+        [
+          "Oak media wall around the TV in the nook.",
+          "Teen room: queen storage bed, 115 cm desk, low dresser."
+        ]
+      ],
+      [
+        "Flooring and finishes",
+        [
+          "Engineered oak through the kitchen, dining and lounge (owner DIY).",
+          "Drywall patching, prime and paint (warm off-white) (owner DIY).",
+          "Wide-plank engineered white oak, natural matte, continuous through the whole upper floor including bedrooms, closets and hall (bathrooms keep tile).",
+          "Remove the popcorn ceiling (asbestos test first) and skim-coat smooth; flat 4–5 in baseboards and square casings; solid-core slab doors with brushed hardware."
+        ]
+      ],
+      [
+        "Permits and engineering",
+        [
+          "Building permit (wall removal, window infill, patio opening).",
+          "Gas permit by a licensed gas fitter.",
+          "Electrical permit.",
+          "Engineer to confirm the kitchen-lounge wall and the patio header."
+        ]
+      ],
+      [
+        "Kitchen layout changes",
+        [
+          "Extend the living-room wall about 1.35 m so only a 92 cm doorway remains beside the sink run. On its kitchen side, left to right: a full-height corner pantry with a diagonal door (shared with the pantry wall, next to the oven tower), a 50 cm work counter, the 30 in cooktop with a hood, a 30 cm counter, and a 46 cm tall cabinet by the doorway. Oven tower (30 in wall oven + built-in microwave) on the pantry wall, about 0.9 m from the end of the island. Hood duct up through the wall/chase to the roof or outside.",
+          "If the living-room fireplace stays gas, the chase holds the fireplace, its vent and the hood duct: check the depth with the fireplace dealer, or use an electric fireplace there.",
+          "Fridge next to the dishwasher on the window wall (fridge water line), with a full-height pantry (about 1.8 m, two sliding doors so nothing swings into the dining side) beside it, ending about 1.33 m from the dining-room fireplace, the same gap as between the fireplace and the patio-door wall.",
+          "Drinks bar (2 m: oak base with beverage fridge, quartz top, glass cabinets above) on the long wall shared with the master bedroom."
+        ]
+      ],
+      [
+        "Island table and lounge",
+        [
+          "Island turned east-west (150 x 100 cm), parallel to the cooktop wall. Dining table (190 x 90 cm, 75 cm high) fixed to the north side of the island: same quartz as the island top, with a quartz waterfall leg at the far end; templated and cut with the counters.",
+          "Pendant bar over the table; the dining pot lights stay.",
+          "Fireside lounge in front of the dining-room fireplace: round sofa or swivel chairs, rug and small tables (furniture, not in the estimate)."
         ]
       ]
     ],

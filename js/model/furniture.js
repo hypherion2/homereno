@@ -64,6 +64,43 @@ function build(k, w, d, h, c, g) {
     Cy(w / 2, 4, c, 0, h - 4, 0, g);
     Cy(1.8, h - 4, 0x111111, 0, 0, 0, g);
     Cy(w / 2 - 6, 2, 0x111111, 0, 0, 0, g);
+  } else if (k == "swivel") {
+    // round swivel lounge chair (barrel back wrapping the seat), diameter w, back height h; front faces +z like the sofa
+    const R = w / 2, dk = 0x2a2a2a;
+    Cy(R * 0.55, 2.5, dk, 0, 0, 0, g);
+    Cy(3, 20, dk, 0, 2.5, 0, g);
+    Cy(R, 14, c, 0, 22, 0, g);
+    Cy(R - 7, 7, c, 0, 36, 7, g);
+    const N = 29, A = 1.95, hb = h - 36;
+    for (let i = 0; i < N; i++) {
+      const f = -A + (2 * A * i) / (N - 1), rr = R - 5;
+      const m = sd(new THREE.Mesh(new THREE.BoxGeometry(2 * rr * Math.sin(A / (N - 1)) + 0.6, hb * (Math.abs(f) > 1.45 ? 0.72 : 1), 10), BM(c)));
+      m.position.set(rr * Math.sin(f), 36 + m.geometry.parameters.height / 2, -rr * Math.cos(f));
+      m.rotation.y = -f;
+      g.add(m);
+    }
+  } else if (k == "arcsofa") {
+    // round (curved) sofa: a ring of outer diameter w, seat depth d, back height h, open toward +z (the front) over about 110 degrees
+    const R = w / 2, N = 40, A = 2.18, step = (2 * A) / N;
+    d = Math.min(82, w * 0.36); // footprint is w x w; d here is the seat depth
+    for (let i = 0; i < N; i++) {
+      const f = -A + step * (i + 0.5);
+      const seg = (rad, wd, hh, y0, col) => {
+        const m = sd(new THREE.Mesh(new THREE.BoxGeometry(2 * (rad + wd / 2) * Math.sin(step / 2) + 1, hh, wd), BM(col)));
+        m.position.set(rad * Math.sin(f), y0 + hh / 2, -rad * Math.cos(f));
+        m.rotation.y = -f;
+        g.add(m);
+      };
+      seg(R - d / 2, d, 34, 8, c);
+      seg(R - d / 2 + 4, d - 22, 10, 42, c);
+      seg(R - 9, 18, h - 42, 42, c);
+    }
+    [-A, A].forEach((f) => {
+      const m = sd(new THREE.Mesh(new THREE.BoxGeometry(d, 26, 14), BM(c)));
+      m.position.set((R - d / 2) * Math.sin(f), 42 + 13, -(R - d / 2) * Math.cos(f));
+      m.rotation.y = -f + Math.PI / 2;
+      g.add(m);
+    });
   } else if (k == "round") {
     Cy(w / 2, h, c, 0, 0, 0, g);
   } else if (k == "ptable") {
